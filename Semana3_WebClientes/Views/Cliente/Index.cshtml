@@ -1,0 +1,129 @@
+@model IEnumerable<Semana3_WebClientes.Models.Cliente>
+
+@{
+    ViewData["Title"] = "Clientes";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="mb-0 fw-bold">
+            Gestión de Clientes
+        </h2>
+        <small class="text-muted">@Model.Count() cliente(s) registrado(s)</small>
+    </div>
+    <a asp-action="Create" class="btn btn-primary btn-lg shadow-sm">
+        Nuevo Cliente
+    </a>
+</div>
+
+@if (TempData["Mensaje"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        <strong>¡Éxito!</strong> @TempData["Mensaje"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<div class="card shadow-sm">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>Cédula</th>
+                        <th>Nombre Completo</th>
+                        <th>Email</th>
+                        <th>Teléfono</th>
+                        <th>Ciudad</th>
+                        <th>Tipo</th>
+                        <th>Estado</th>
+                        <th class="text-center">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (!Model.Any())
+                    {
+                        <tr>
+                            <td colspan="9" class="text-center py-5 text-muted">
+                                <div class="fw-bold fs-5 mb-1">Sin registros</div>
+                                No hay clientes almacenados en el sistema actualmente.
+                            </td>
+                        </tr>
+                    }
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td><span class="badge bg-secondary">@item.ClienteID</span></td>
+                            <td><code>@item.Cedula</code></td>
+                            <td>
+                                <div class="d-flex align-items-center gap-2">
+                                    <div class="avatar-circle bg-primary text-white">
+                                        @item.Nombres.Substring(0, 1).ToUpper()@item.Apellidos.Substring(0, 1).ToUpper()
+                                    </div>
+                                    <div>
+                                        <div class="fw-semibold">@item.Nombres @item.Apellidos</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>@item.Email</td>
+                            <td>@item.Telefono</td>
+                            <td>@item.Ciudad</td>
+                            <td>
+                                @{
+                                    var tipoBadge = item.TipoCliente switch
+                                    {
+                                        "VIP" => "warning",
+                                        "Corporativo" => "info",
+                                        _ => "secondary"
+                                    };
+                                }
+                                <span class="badge bg-@tipoBadge">@item.TipoCliente</span>
+                            </td>
+                            <td>
+                                @if (item.Estado)
+                                {
+                                    <span class="badge bg-success">Activo</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-danger">Inactivo</span>
+                                }
+                            </td>
+                            <td class="text-center">
+                                <div class="btn-group btn-group-sm">
+                                    <a asp-action="Details" asp-route-clienteid="@item.ClienteID"
+                                       class="btn btn-info text-white fw-semibold">
+                                        Ver
+                                    </a>
+                                    <a asp-action="Edit" asp-route-clienteid="@item.ClienteID"
+                                       class="btn btn-warning fw-semibold">
+                                        Editar
+                                    </a>
+                                    <a asp-action="Delete" asp-route-clienteid="@item.ClienteID"
+                                       class="btn btn-danger fw-semibold">
+                                        Eliminar
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<style>
+    .avatar-circle {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 12px;
+        font-weight: 700;
+        flex-shrink: 0;
+    }
+</style>

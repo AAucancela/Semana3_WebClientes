@@ -1,0 +1,83 @@
+@model Semana3_WebClientes.Models.Cliente
+
+@{
+    ViewData["Title"] = "Eliminar Cliente";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold mb-0 text-danger">
+        <i class="bi bi-trash-fill me-2"></i>Eliminar Cliente
+    </h2>
+    <a asp-action="Index" class="btn btn-outline-secondary">
+        <i class="bi bi-arrow-left me-1"></i> Volver al listado
+    </a>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-md-7">
+
+        <div class="alert alert-danger d-flex align-items-center gap-3 mb-4">
+            <i class="bi bi-exclamation-triangle-fill fs-3"></i>
+            <div>
+                <strong>¿Está seguro que desea eliminar este cliente?</strong><br />
+                <small>Esta acción no se puede deshacer.</small>
+            </div>
+        </div>
+
+        <div class="card shadow-sm border-danger">
+            <div class="card-header bg-danger text-white d-flex justify-content-between align-items-center">
+                <span><i class="bi bi-person-x me-2"></i>Cliente a eliminar</span>
+                <span class="badge bg-light text-dark">ID: @Model.ClienteID</span>
+            </div>
+            <div class="card-body">
+                <div class="d-flex align-items-center gap-3 mb-4">
+                    <div class="avatar-lg bg-danger text-white">
+                        @Model.Nombres.Substring(0, 1).ToUpper()@Model.Apellidos.Substring(0, 1).ToUpper()
+                    </div>
+                    <div>
+                        <h5 class="mb-0 fw-bold">@Model.Nombres @Model.Apellidos</h5>
+                        <code class="text-muted">@Model.Cedula</code>
+                    </div>
+                </div>
+
+                <dl class="row small">
+                    <dt class="col-sm-4 text-muted">Email</dt>
+                    <dd class="col-sm-8">@Model.Email</dd>
+
+                    <dt class="col-sm-4 text-muted">Teléfono</dt>
+                    <dd class="col-sm-8">@Model.Telefono</dd>
+
+                    <dt class="col-sm-4 text-muted">Ciudad</dt>
+                    <dd class="col-sm-8">@Model.Ciudad</dd>
+
+                    <dt class="col-sm-4 text-muted">Tipo</dt>
+                    <dd class="col-sm-8">@Model.TipoCliente</dd>
+
+                    <dt class="col-sm-4 text-muted">Estado</dt>
+                    <dd class="col-sm-8">
+                        @(Model.Estado ? "Activo" : "Inactivo")
+                    </dd>
+                </dl>
+            </div>
+            <div class="card-footer">
+                <form asp-action="Delete" method="post">
+                    <input type="hidden" asp-for="ClienteID" />
+                    <div class="d-flex justify-content-end gap-2">
+                        <a asp-action="Index" class="btn btn-outline-secondary">
+                            <i class="bi bi-x-circle me-1"></i> Cancelar
+                        </a>
+                        <a asp-action="Edit" asp-route-clienteid="@Model.ClienteID" class="btn btn-outline-warning">
+                            <i class="bi bi-pencil me-1"></i> Editar en su lugar
+                        </a>
+                        <button type="submit" class="btn btn-danger px-4">
+                            <i class="bi bi-trash me-1"></i> Confirmar Eliminación
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+
